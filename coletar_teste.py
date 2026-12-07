@@ -13,6 +13,8 @@ import requests
 
 SAIDA = Path("dados/amostras")
 SAIDA.mkdir(parents=True, exist_ok=True)
+BRUTOS = Path("dados/brutos")
+BRUTOS.mkdir(parents=True, exist_ok=True)
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
                     "(KHTML, like Gecko) Chrome/124.0 Safari/537.36"}
 HOJE = date.today()
@@ -186,10 +188,11 @@ def banco_mundial():
             log(f"- falhou: {u} ({e})")
     if conteudo is None:
         raise RuntimeError("nenhum link do Pink Sheet funcionou")
+    (BRUTOS / "bancomundial_CMO-Historical-Data-Monthly.xlsx").write_bytes(conteudo)
     bruto = pd.read_excel(io.BytesIO(conteudo), sheet_name="Monthly Prices", header=None)
     lin = next(i for i in range(15) if bruto.iloc[i].astype(str).str.contains("Sugar", case=False).any())
-    cab = bruto.iloc[lin].astype(str).str.strip()
-    unid = bruto.iloc[lin + 1].astype(str).str.strip()
+    cab = bruto.iloc[lin].fillna("").astype(str).str.strip()
+    unid = bruto.iloc[lin + 1].fillna("").astype(str).str.strip()
     cols = [0] + [i for i, c in enumerate(cab) if re.search(r"sugar|crude oil, brent", c, re.I)]
     d = bruto.iloc[lin + 2:, cols].copy()
     d.columns = ["mes"] + [f"{cab[i]} [{unid[i]}]" for i in cols[1:]]
@@ -231,15 +234,24 @@ def anp():
             continue
         baixou += 1
         nome = u.rsplit("/", 1)[-1].replace(".xlsx", "")
+        (BRUTOS / f"anp_{nome}.xlsx").write_bytes(conteudo)
         log(f"\n**Arquivo:** {u} ({len(conteudo)/1e6:.1f} MB)")
         bruto = pd.read_excel(io.BytesIO(conteudo), header=None)
-        lin = next(i for i in range(30) if bruto.iloc[i].astype(str).str.upper().str.contains("PRODUTO").any())
+        lin = next(i for i in range(40)
+                   if (bruto.iloc[i].fillna("").astype(str).str.strip().str.upper() == "PRODUTO").any())
         d = bruto.iloc[lin + 1:].copy()
         d.columns = bruto.iloc[lin].astype(str).str.strip()
         col = next(c for c in d.columns if "PRODUTO" in c.upper())
         log(f"Produtos no arquivo: {sorted(d[col].dropna().astype(str).unique())}")
         d = d[d[col].astype(str).str.upper().str.contains("ETANOL|GASOLINA COMUM")]
         resumo(d, f"anp_{nome}", n=4)
+    semanais = [u for u in dict.fromkeys(achados) if "resumo_semanal" in u]
+    if semanais:
+        try:
+            (BRUTOS / "anp_resumo_semanal_ultimo.xlsx").write_bytes(get(semanais[0], tentativas=2).content)
+            log(f"\nResumo semanal mais recente guardado: {semanais[0]}")
+        except Exception as e:  # noqa
+            log(f"Resumo semanal não baixou: {e}")
     if not baixou:
         raise RuntimeError("nenhuma planilha da ANP baixou")
 
