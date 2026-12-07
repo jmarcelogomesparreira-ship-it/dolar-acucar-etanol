@@ -153,20 +153,27 @@ Primeiras linhas:
 
 Links achados na página: ['https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx']
 Arquivo baixado de: https://thedocs.worldbank.org/en/doc/74e8be41ceb20fa0da750cda2f6b9e4e-0050012026/related/CMO-Historical-Data-Monthly.xlsx (0.6 MB)
-**Status:** ❌ falhou — `expected string or bytes-like object, got 'float'`
-```
-Traceback (most recent call last):
-  File "/home/runner/work/dolar-acucar-etanol/dolar-acucar-etanol/coletar_teste.py", line 56, in run
-    fn()
-  File "/home/runner/work/dolar-acucar-etanol/dolar-acucar-etanol/coletar_teste.py", line 193, in banco_mundial
-    cols = [0] + [i for i, c in enumerate(cab) if re.search(r"sugar|crude oil, brent", c, re.I)]
-                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/re/__init__.py", line 177, in search
-    return _compile(pattern, flags).search(string)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-TypeError: expected string or bytes-like object, got 'float'
+- **Linhas:** 203
+- **Colunas:** mes, Crude oil, Brent [($/bbl)], Sugar, EU [($/kg)], Sugar, US [($/kg)], Sugar, world [($/kg)]
 
+Primeiras linhas:
 ```
+         mes Crude oil, Brent [($/bbl)] Sugar, EU [($/kg)] Sugar, US [($/kg)] Sugar, world [($/kg)]
+606  2010M01                       76.4               0.48               0.87                  0.58
+607  2010M02                       74.3               0.46               0.89                  0.56
+608  2010M03                       79.3               0.45               0.77                  0.41
+609  2010M04                         85               0.45               0.68                  0.36
+```
+Últimas linhas:
+```
+         mes Crude oil, Brent [($/bbl)] Sugar, EU [($/kg)] Sugar, US [($/kg)] Sugar, world [($/kg)]
+805  2026M08                       90.9               0.38               0.82                  0.38
+806  2026M09                      116.8               0.38               0.85                  0.41
+807  2026M10                        125               0.37               0.92                  0.43
+808  2026M11                       95.3               0.36                0.9                  0.39
+```
+
+**Status:** ✅ ok
 
 ## 5. Etanol e gasolina no posto — ANP (série mensal por estado)
 
@@ -194,42 +201,51 @@ Planilhas .xlsx achadas nas páginas da ANP:
 - https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026-09-27_2026-10-03.xlsx
 
 **Arquivo:** https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/mensal/mensal-estados-desde-jan2013.xlsx (2.9 MB)
-Produtos no arquivo: ['2013-01-01 00:00:00', '2013-02-01 00:00:00', '2013-03-01 00:00:00', '2013-04-01 00:00:00', '2013-05-01 00:00:00', '2013-06-01 00:00:00', '2013-07-01 00:00:00', '2013-08-01 00:00:00', '2013-09-01 00:00:00', '2013-10-01 00:00:00', '2013-11-01 00:00:00', '2013-12-01 00:00:00', '2014-01-01 00:00:00', '2014-02-01 00:00:00', '2014-03-01 00:00:00', '2014-04-01 00:00:00', '2014-05-01 00:00:00', '2014-06-01 00:00:00', '2014-07-01 00:00:00', '2014-08-01 00:00:00', '2014-09-01 00:00:00', '2014-10-01 00:00:00', '2014-11-01 00:00:00', '2014-12-01 00:00:00', '2015-01-01 00:00:00', '2015-02-01 00:00:00', '2015-03-01 00:00:00', '2015-04-01 00:00:00', '2015-05-01 00:00:00', '2015-06-01 00:00:00', '2015-07-01 00:00:00', '2015-08-01 00:00:00', '2015-09-01 00:00:00', '2015-10-01 00:00:00', '2015-11-01 00:00:00', '2015-12-01 00:00:00', '2016-01-01 00:00:00', '2016-02-01 00:00:00', '2016-03-01 00:00:00', '2016-04-01 00:00:00', '2016-05-01 00:00:00', '2016-06-01 00:00:00', '2016-07-01 00:00:00', '2016-08-01 00:00:00', '2016-09-01 00:00:00', '2016-10-01 00:00:00', '2016-11-01 00:00:00', '2016-12-01 00:00:00', '2017-01-01 00:00:00', '2017-02-01 00:00:00', '2017-03-01 00:00:00', '2017-04-01 00:00:00', '2017-05-01 00:00:00', '2017-06-01 00:00:00', '2017-07-01 00:00:00', '2017-08-01 00:00:00', '2017-09-01 00:00:00', '2017-10-01 00:00:00', '2017-11-01 00:00:00', '2017-12-01 00:00:00', '2018-01-01 00:00:00', '2018-02-01 00:00:00', '2018-03-01 00:00:00', '2018-04-01 00:00:00', '2018-05-01 00:00:00', '2018-06-01 00:00:00', '2018-07-01 00:00:00', '2018-08-01 00:00:00', '2018-09-01 00:00:00', '2018-10-01 00:00:00', '2018-11-01 00:00:00', '2018-12-01 00:00:00', '2019-01-01 00:00:00', '2019-02-01 00:00:00', '2019-03-01 00:00:00', '2019-04-01 00:00:00', '2019-05-01 00:00:00', '2019-06-01 00:00:00', '2019-07-01 00:00:00', '2019-08-01 00:00:00', '2019-09-01 00:00:00', '2019-10-01 00:00:00', '2019-11-01 00:00:00', '2019-12-01 00:00:00', '2020-01-01 00:00:00', '2020-02-01 00:00:00', '2020-03-01 00:00:00', '2020-04-01 00:00:00', '2020-05-01 00:00:00', '2020-06-01 00:00:00', '2020-07-01 00:00:00', '2020-08-01 00:00:00', '2020-10-01 00:00:00', '2020-11-01 00:00:00', '2020-12-01 00:00:00', '2021-01-01 00:00:00', '2021-02-01 00:00:00', '2021-03-01 00:00:00', '2021-04-01 00:00:00', '2021-05-01 00:00:00', '2021-06-01 00:00:00', '2021-07-01 00:00:00', '2021-08-01 00:00:00', '2021-09-01 00:00:00', '2021-10-01 00:00:00', '2021-11-01 00:00:00', '2021-12-01 00:00:00', '2022-01-01 00:00:00', '2022-02-01 00:00:00', '2022-03-01 00:00:00', '2022-04-01 00:00:00', '2022-05-01 00:00:00', '2022-06-01 00:00:00', '2022-07-01 00:00:00', '2022-08-01 00:00:00', '2022-09-01 00:00:00', '2022-10-01 00:00:00', '2022-11-01 00:00:00', '2022-12-01 00:00:00', '2023-01-01 00:00:00', '2023-02-01 00:00:00', '2023-03-01 00:00:00', '2023-04-01 00:00:00', '2023-05-01 00:00:00', '2023-06-01 00:00:00', '2023-07-01 00:00:00', '2023-08-01 00:00:00', '2023-09-01 00:00:00', '2023-10-01 00:00:00', '2023-11-01 00:00:00', '2023-12-01 00:00:00', '2024-01-01 00:00:00', '2024-02-01 00:00:00', '2024-03-01 00:00:00', '2024-04-01 00:00:00', '2024-05-01 00:00:00', '2024-06-01 00:00:00', '2024-07-01 00:00:00', '2024-08-01 00:00:00', '2024-09-01 00:00:00', '2024-10-01 00:00:00', '2024-11-01 00:00:00', '2024-12-01 00:00:00', '2025-01-01 00:00:00', '2025-02-01 00:00:00', '2025-03-01 00:00:00', '2025-04-01 00:00:00', '2025-05-01 00:00:00', '2025-06-01 00:00:00', '2025-07-01 00:00:00', '2025-08-01 00:00:00', '2025-09-01 00:00:00', '2025-10-01 00:00:00', '2025-11-01 00:00:00', '2025-12-01 00:00:00', '2026-01-01 00:00:00', '2026-02-01 00:00:00', '2026-03-01 00:00:00', '2026-04-01 00:00:00', '2026-05-01 00:00:00', '2026-06-01 00:00:00', '2026-07-01 00:00:00', '2026-08-01 00:00:00', '2026-09-01 00:00:00', '2026-10-01 00:00:00', '2026-11-01 00:00:00', 'MÊS']
-- **Linhas:** 0
-- **Colunas:** Atualmente, o produto 'óleo diesel' se refere ao óleo diesel B S500 comum., nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan
+Produtos no arquivo: ['ETANOL HIDRATADO', 'GASOLINA ADITIVADA', 'GASOLINA COMUM', 'GLP', 'GNV', 'OLEO DIESEL', 'OLEO DIESEL S10']
+- **Linhas:** 8.947
+- **Colunas:** MÊS, PRODUTO, REGIÃO, ESTADO, NÚMERO DE POSTOS PESQUISADOS, UNIDADE DE MEDIDA, PREÇO MÉDIO REVENDA, DESVIO PADRÃO REVENDA, PREÇO MÍNIMO REVENDA, PREÇO MÁXIMO REVENDA, MARGEM MÉDIA REVENDA, COEF DE VARIAÇÃO REVENDA, PREÇO MÉDIO DISTRIBUIÇÃO, DESVIO PADRÃO DISTRIBUIÇÃO, PREÇO MÍNIMO DISTRIBUIÇÃO, PREÇO MÁXIMO DISTRIBUIÇÃO, COEF DE VARIAÇÃO DISTRIBUIÇÃO
 
 Primeiras linhas:
 ```
-Empty DataFrame
-Columns: [Atualmente, o produto 'óleo diesel' se refere ao óleo diesel B S500 comum., nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan]
-Index: []
+16                  MÊS           PRODUTO    REGIÃO    ESTADO NÚMERO DE POSTOS PESQUISADOS UNIDADE DE MEDIDA PREÇO MÉDIO REVENDA DESVIO PADRÃO REVENDA PREÇO MÍNIMO REVENDA PREÇO MÁXIMO REVENDA MARGEM MÉDIA REVENDA COEF DE VARIAÇÃO REVENDA PREÇO MÉDIO DISTRIBUIÇÃO DESVIO PADRÃO DISTRIBUIÇÃO PREÇO MÍNIMO DISTRIBUIÇÃO PREÇO MÁXIMO DISTRIBUIÇÃO COEF DE VARIAÇÃO DISTRIBUIÇÃO
+17  2013-01-01 00:00:00  ETANOL HIDRATADO     NORTE      ACRE                          166              R$/l               2.552                 0.132                 2.35                 3.12                0.367                    0.052                    2.185                      0.126                    1.6239                    2.4745                         0.058
+18  2013-01-01 00:00:00  ETANOL HIDRATADO  NORDESTE   ALAGOAS                          460              R$/l               2.303                 0.071                 2.15                  2.6                0.256                    0.031                    2.047                      0.081                    1.7071                    2.2281                          0.04
+19  2013-01-01 00:00:00  ETANOL HIDRATADO     NORTE     AMAPA                           38              R$/l               2.258                 0.048                 2.15                 2.32                0.285                    0.021                    1.973                          0                     1.973                     1.973                             0
+20  2013-01-01 00:00:00  ETANOL HIDRATADO     NORTE  AMAZONAS                          376              R$/l               2.319                 0.087                 2.22                 2.95                0.198                    0.038                    2.121                      0.046                    1.9941                    2.2269                         0.022
 ```
 Últimas linhas:
 ```
-Empty DataFrame
-Columns: [Atualmente, o produto 'óleo diesel' se refere ao óleo diesel B S500 comum., nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan]
-Index: []
+16                     MÊS         PRODUTO    REGIÃO          ESTADO NÚMERO DE POSTOS PESQUISADOS UNIDADE DE MEDIDA PREÇO MÉDIO REVENDA DESVIO PADRÃO REVENDA PREÇO MÍNIMO REVENDA PREÇO MÁXIMO REVENDA MARGEM MÉDIA REVENDA COEF DE VARIAÇÃO REVENDA PREÇO MÉDIO DISTRIBUIÇÃO DESVIO PADRÃO DISTRIBUIÇÃO PREÇO MÍNIMO DISTRIBUIÇÃO PREÇO MÁXIMO DISTRIBUIÇÃO COEF DE VARIAÇÃO DISTRIBUIÇÃO
+27216  2026-11-01 00:00:00  GASOLINA COMUM       SUL  SANTA CATARINA                          780              R$/l                 6.3                 0.276                 5.69                 7.09                    -                    0.044                        -                          -                         -                         -                             -
+27217  2026-11-01 00:00:00  GASOLINA COMUM   SUDESTE       SAO PAULO                         5633              R$/l                6.36                 0.386                 5.39                 8.97                    -                    0.061                        -                          -                         -                         -                             -
+27218  2026-11-01 00:00:00  GASOLINA COMUM  NORDESTE         SERGIPE                          162              R$/l                 6.9                 0.076                  6.7                 6.99                    -                    0.011                        -                          -                         -                         -                             -
+27219  2026-11-01 00:00:00  GASOLINA COMUM     NORTE       TOCANTINS                          189              R$/l                6.86                 0.291                 5.91                 7.29                    -                    0.042                        -                          -                         -                         -                             -
 ```
 
 
 **Arquivo:** https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/precos-revenda-e-de-distribuicao-combustiveis/shlp/mensal/mensal-brasil-desde-jan2013.xlsx (0.1 MB)
-Produtos no arquivo: ['2013-01-01 00:00:00', '2013-02-01 00:00:00', '2013-03-01 00:00:00', '2013-04-01 00:00:00', '2013-05-01 00:00:00', '2013-06-01 00:00:00', '2013-07-01 00:00:00', '2013-08-01 00:00:00', '2013-09-01 00:00:00', '2013-10-01 00:00:00', '2013-11-01 00:00:00', '2013-12-01 00:00:00', '2014-01-01 00:00:00', '2014-02-01 00:00:00', '2014-03-01 00:00:00', '2014-04-01 00:00:00', '2014-05-01 00:00:00', '2014-06-01 00:00:00', '2014-07-01 00:00:00', '2014-08-01 00:00:00', '2014-09-01 00:00:00', '2014-10-01 00:00:00', '2014-11-01 00:00:00', '2014-12-01 00:00:00', '2015-01-01 00:00:00', '2015-02-01 00:00:00', '2015-03-01 00:00:00', '2015-04-01 00:00:00', '2015-05-01 00:00:00', '2015-06-01 00:00:00', '2015-07-01 00:00:00', '2015-08-01 00:00:00', '2015-09-01 00:00:00', '2015-10-01 00:00:00', '2015-11-01 00:00:00', '2015-12-01 00:00:00', '2016-01-01 00:00:00', '2016-02-01 00:00:00', '2016-03-01 00:00:00', '2016-04-01 00:00:00', '2016-05-01 00:00:00', '2016-06-01 00:00:00', '2016-07-01 00:00:00', '2016-08-01 00:00:00', '2016-09-01 00:00:00', '2016-10-01 00:00:00', '2016-11-01 00:00:00', '2016-12-01 00:00:00', '2017-01-01 00:00:00', '2017-02-01 00:00:00', '2017-03-01 00:00:00', '2017-04-01 00:00:00', '2017-05-01 00:00:00', '2017-06-01 00:00:00', '2017-07-01 00:00:00', '2017-08-01 00:00:00', '2017-09-01 00:00:00', '2017-10-01 00:00:00', '2017-11-01 00:00:00', '2017-12-01 00:00:00', '2018-01-01 00:00:00', '2018-02-01 00:00:00', '2018-03-01 00:00:00', '2018-04-01 00:00:00', '2018-05-01 00:00:00', '2018-06-01 00:00:00', '2018-07-01 00:00:00', '2018-08-01 00:00:00', '2018-09-01 00:00:00', '2018-10-01 00:00:00', '2018-11-01 00:00:00', '2018-12-01 00:00:00', '2019-01-01 00:00:00', '2019-02-01 00:00:00', '2019-03-01 00:00:00', '2019-04-01 00:00:00', '2019-05-01 00:00:00', '2019-06-01 00:00:00', '2019-07-01 00:00:00', '2019-08-01 00:00:00', '2019-09-01 00:00:00', '2019-10-01 00:00:00', '2019-11-01 00:00:00', '2019-12-01 00:00:00', '2020-01-01 00:00:00', '2020-02-01 00:00:00', '2020-03-01 00:00:00', '2020-04-01 00:00:00', '2020-05-01 00:00:00', '2020-06-01 00:00:00', '2020-07-01 00:00:00', '2020-08-01 00:00:00', '2020-10-01 00:00:00', '2020-11-01 00:00:00', '2020-12-01 00:00:00', '2021-01-01 00:00:00', '2021-02-01 00:00:00', '2021-03-01 00:00:00', '2021-04-01 00:00:00', '2021-05-01 00:00:00', '2021-06-01 00:00:00', '2021-07-01 00:00:00', '2021-08-01 00:00:00', '2021-09-01 00:00:00', '2021-10-01 00:00:00', '2021-11-01 00:00:00', '2021-12-01 00:00:00', '2022-01-01 00:00:00', '2022-02-01 00:00:00', '2022-03-01 00:00:00', '2022-04-01 00:00:00', '2022-05-01 00:00:00', '2022-06-01 00:00:00', '2022-07-01 00:00:00', '2022-08-01 00:00:00', '2022-09-01 00:00:00', '2022-10-01 00:00:00', '2022-11-01 00:00:00', '2022-12-01 00:00:00', '2023-01-01 00:00:00', '2023-02-01 00:00:00', '2023-03-01 00:00:00', '2023-04-01 00:00:00', '2023-05-01 00:00:00', '2023-06-01 00:00:00', '2023-07-01 00:00:00', '2023-08-01 00:00:00', '2023-09-01 00:00:00', '2023-10-01 00:00:00', '2023-11-01 00:00:00', '2023-12-01 00:00:00', '2024-01-01 00:00:00', '2024-02-01 00:00:00', '2024-03-01 00:00:00', '2024-04-01 00:00:00', '2024-05-01 00:00:00', '2024-06-01 00:00:00', '2024-07-01 00:00:00', '2024-08-01 00:00:00', '2024-09-01 00:00:00', '2024-10-01 00:00:00', '2024-11-01 00:00:00', '2024-12-01 00:00:00', '2025-01-01 00:00:00', '2025-02-01 00:00:00', '2025-03-01 00:00:00', '2025-04-01 00:00:00', '2025-05-01 00:00:00', '2025-06-01 00:00:00', '2025-07-01 00:00:00', '2025-08-01 00:00:00', '2025-09-01 00:00:00', '2025-10-01 00:00:00', '2025-11-01 00:00:00', '2025-12-01 00:00:00', '2026-01-01 00:00:00', '2026-02-01 00:00:00', '2026-03-01 00:00:00', '2026-04-01 00:00:00', '2026-05-01 00:00:00', '2026-06-01 00:00:00', '2026-07-01 00:00:00', '2026-08-01 00:00:00', '2026-09-01 00:00:00', '2026-10-01 00:00:00', '2026-11-01 00:00:00', 'MÊS']
-- **Linhas:** 0
-- **Colunas:** Atualmente, o produto 'óleo diesel' se refere ao óleo diesel B S500 comum., nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan
+Produtos no arquivo: ['ETANOL HIDRATADO', 'GASOLINA ADITIVADA', 'GASOLINA COMUM', 'GLP', 'GNV', 'OLEO DIESEL', 'OLEO DIESEL S10']
+- **Linhas:** 332
+- **Colunas:** MÊS, PRODUTO, NÚMERO DE POSTOS PESQUISADOS, UNIDADE DE MEDIDA, PREÇO MÉDIO REVENDA, DESVIO PADRÃO REVENDA, PREÇO MÍNIMO REVENDA, PREÇO MÁXIMO REVENDA, MARGEM MÉDIA REVENDA, COEF DE VARIAÇÃO REVENDA, PREÇO MÉDIO DISTRIBUIÇÃO, DESVIO PADRÃO DISTRIBUIÇÃO, PREÇO MÍNIMO DISTRIBUIÇÃO, PREÇO MÁXIMO DISTRIBUIÇÃO, COEF DE VARIAÇÃO DISTRIBUIÇÃO
 
 Primeiras linhas:
 ```
-Empty DataFrame
-Columns: [Atualmente, o produto 'óleo diesel' se refere ao óleo diesel B S500 comum., nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan]
-Index: []
+16                  MÊS           PRODUTO NÚMERO DE POSTOS PESQUISADOS UNIDADE DE MEDIDA PREÇO MÉDIO REVENDA DESVIO PADRÃO REVENDA PREÇO MÍNIMO REVENDA PREÇO MÁXIMO REVENDA MARGEM MÉDIA REVENDA COEF DE VARIAÇÃO REVENDA PREÇO MÉDIO DISTRIBUIÇÃO DESVIO PADRÃO DISTRIBUIÇÃO PREÇO MÍNIMO DISTRIBUIÇÃO PREÇO MÁXIMO DISTRIBUIÇÃO COEF DE VARIAÇÃO DISTRIBUIÇÃO
+17  2013-01-01 00:00:00  ETANOL HIDRATADO                        39584              R$/l               1.956                 0.244                1.479                 3.12                0.266                    0.125                     1.69                      0.222                    1.2199                    2.4745                         0.131
+18  2013-01-01 00:00:00    GASOLINA COMUM                        41990              R$/l               2.763                 0.148                2.229                3.899                0.386                    0.054                    2.377                      0.109                    2.0803                    2.8949                         0.046
+23  2013-02-01 00:00:00  ETANOL HIDRATADO                        32570              R$/l                   2                 0.239                 1.48                 3.15                0.267                     0.12                    1.733                      0.217                    1.2999                    2.6006                         0.125
+24  2013-02-01 00:00:00    GASOLINA COMUM                        34664              R$/l               2.887                 0.146                 2.39                3.899                0.424                    0.051                    2.463                      0.106                     2.095                    2.9653                         0.043
 ```
 Últimas linhas:
 ```
-Empty DataFrame
-Columns: [Atualmente, o produto 'óleo diesel' se refere ao óleo diesel B S500 comum., nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan, nan]
-Index: []
+16                    MÊS           PRODUTO NÚMERO DE POSTOS PESQUISADOS UNIDADE DE MEDIDA PREÇO MÉDIO REVENDA DESVIO PADRÃO REVENDA PREÇO MÍNIMO REVENDA PREÇO MÁXIMO REVENDA MARGEM MÉDIA REVENDA COEF DE VARIAÇÃO REVENDA PREÇO MÉDIO DISTRIBUIÇÃO DESVIO PADRÃO DISTRIBUIÇÃO PREÇO MÍNIMO DISTRIBUIÇÃO PREÇO MÁXIMO DISTRIBUIÇÃO COEF DE VARIAÇÃO DISTRIBUIÇÃO
+1073  2026-10-01 00:00:00  ETANOL HIDRATADO                        15950              R$/l                4.12                 0.549                 3.09                 7.09                    -                    0.133                        -                          -                         -                         -                             -
+1075  2026-10-01 00:00:00    GASOLINA COMUM                        18719              R$/l                6.51                 0.408                 5.36                 9.92                    -                    0.063                        -                          -                         -                         -                             -
+1080  2026-11-01 00:00:00  ETANOL HIDRATADO                        17170              R$/l                4.26                 0.471                 3.19                  6.6                    -                     0.11                        -                          -                         -                         -                             -
+1082  2026-11-01 00:00:00    GASOLINA COMUM                        20124              R$/l                6.47                 0.405                 5.19                 8.99                    -                    0.063                        -                          -                         -                         -                             -
 ```
 
+Resumo semanal não baixou: https://www.gov.br/anp/pt-br/assuntos/precos-e-defesa-da-concorrencia/precos/arquivos-lpc/2026/resumo_semanal_lpc_2026_11_29-2026_12_05.xlsx -> HTTP 404
 **Status:** ✅ ok
 
 ## 6. CEPEA/ESALQ
