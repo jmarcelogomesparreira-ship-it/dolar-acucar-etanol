@@ -1,0 +1,32 @@
+name: Coleta de teste
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar bibliotecas
+        run: pip install pandas requests openpyxl
+
+      - name: Rodar coletor de teste
+        run: python coletar_teste.py
+
+      - name: Salvar amostras no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/amostras
+          git commit -m "Amostras da coleta de teste" || echo "Nada novo"
+          git push
